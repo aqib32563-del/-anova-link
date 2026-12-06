@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ur" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ANOVA Chats: دعوت</title>
+<style>
+body{margin:0;background:#0B0F0B;color:#fff;font-family:system-ui,sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;box-sizing:border-box}
+.card{background:#121B12;border:1px solid #2C3D2C;border-radius:18px;padding:24px;max-width:420px;width:100%;text-align:center}
+h1{color:#E8B84A;font-size:24px;margin:0 0 12px}
+.big{font-size:20px;margin:8px 0}
+.code{font-family:monospace;font-size:20px;color:#3CD070;letter-spacing:2px;margin:8px 0 16px}
+button{background:#3CD070;color:#05080A;border:0;border-radius:18px;padding:12px 18px;font-size:16px;font-weight:700;cursor:pointer}
+p{color:#C4CCC4;line-height:1.8;font-size:15px}
+</style>
+</head>
+<body>
+<div class="card">
+<h1>ANOVA Chats</h1>
+<p>آپ کو ایک دوست نے ANOVA Chats میں بلایا ہے۔</p>
+<div class="big" id="user"></div>
+<div class="code" id="code"></div>
+<button id="copy">Code کاپی کریں</button>
+<p>ایپ کھولیں، <b>+</b> سے <b>New contact</b> میں یہ username اور code لکھیں۔</p>
+</div>
+<script>
+const q = new URLSearchParams(location.search);
+const u = q.get('u') || '';
+const c = q.get('c') || '';
+if (u) document.getElementById('user').textContent = '@' + u;
+if (c) document.getElementById('code').textContent = c;
+document.getElementById('copy').onclick = () => {
+  navigator.clipboard.writeText(c).then(() => alert('Code کاپی ہو گیا'));
+};
+</script>
+</body>
+</html>
